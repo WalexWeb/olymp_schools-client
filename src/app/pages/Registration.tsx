@@ -625,7 +625,16 @@ function Registration() {
               <p className="mb-3">
                 Распечатайте анкету, впишите от руки ФИО родителя (если выбрано
                 согласие от родителя) и поставьте подпись, затем приложите к
-                пакету документов.
+                пакету документов и направьте на электронную почту:{" "}
+                <a
+                  href="mailto:olimpiada.mosu@mail.ru"
+                  className={cn("font-medium", {
+                    "text-blue-400": isDarkMode,
+                    "text-blue-600": !isDarkMode,
+                  })}
+                >
+                  olimpiada_mosu_mvd_ru@mvd.ru
+                </a>
               </p>
               <p
                 className={cn("text-md", {
