@@ -93,6 +93,8 @@ function Registration() {
   const olympiadSocialStudies = watch("olympiadSocialStudies");
 
   const onSubmit: SubmitHandler<RegistrationForm> = async (data) => {
+    console.log("Данные формы регистрации:", data);
+
     if (!supportedEmailDomainPattern.test(data.email.trim())) {
       toast.warn(
         "Для отправки необходимо использовать российские почтовые сервисы (Yandex, Mail, Rambler).",
@@ -161,7 +163,7 @@ function Registration() {
 
       setIsSuccess(true);
       toast.success(
-        "Анкета скачана! Распечатайте и приложите к пакету документов.",
+        "Анкета скачана! Распечатайте и подпишите.",
         getCustomToastStyle(isDarkMode),
       );
     } catch (error: any) {
@@ -253,6 +255,31 @@ function Registration() {
           </p>
         </m.div>
 
+        <m.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          role="note"
+          className={cn(
+            "mx-auto mb-8 max-w-2xl rounded-2xl border-2 p-4 text-center shadow-xl sm:p-4",
+            isDarkMode
+              ? "border-amber-400 bg-amber-950 text-amber-50 shadow-amber-950/40"
+              : "border-amber-500 bg-amber-50 text-amber-950 shadow-amber-200/70",
+          )}
+        >
+          <p className="text-base leading-relaxed font-bold sm:text-xl">
+            Готовую анкету направьте на данную электронную почту:
+          </p>
+          <p
+            className={cn(
+              "text-md font-bold underline-offset-4 sm:text-xl",
+              isDarkMode ? "text-amber-300" : "text-amber-800",
+            )}
+          >
+            olimpiada_mosu_mvd_ru@mvd.ru
+          </p>
+        </m.div>
+
         {isSuccess && (
           <m.div
             initial={{ opacity: 0, y: -10 }}
@@ -262,7 +289,8 @@ function Registration() {
             <strong className="block text-xl">✓ Анкета скачана</strong>
             <span className="mt-1 block">
               Распечатайте файл <code className="font-mono">anketa.docx</code>,
-              подпишите и приложите к пакету документов.
+              подпишите и отправьте на электронную почту{" "}
+              <strong>olimpiada_mosu_mvd_ru@mvd.ru</strong>.
             </span>
           </m.div>
         )}
@@ -624,10 +652,10 @@ function Registration() {
               </p>
               <p className="mb-3">
                 Распечатайте анкету, впишите от руки ФИО родителя (если выбрано
-                согласие от родителя) и поставьте подпись, затем приложите к
-                пакету документов и направьте на электронную почту:{" "}
+                согласие от родителя) и поставьте подпись, затем направьте на
+                электронную почту:{" "}
                 <a
-                  href="mailto:olimpiada.mosu@mail.ru"
+                  href="mailto:olimpiada_mosu_mvd_ru@mvd.ru"
                   className={cn("font-medium", {
                     "text-blue-400": isDarkMode,
                     "text-blue-600": !isDarkMode,
