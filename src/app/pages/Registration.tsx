@@ -71,7 +71,8 @@ const initialValues: RegistrationForm = {
   isRepeat: false,
 };
 
-const supportedEmailDomainPattern = /@(yandex\.ru|rambler\.ru|mail\.ru)$/i;
+const supportedEmailDomainPattern =
+  /@(yandex\.ru|rambler\.ru|mail\.ru|bk\.ru)$/i;
 
 function Registration() {
   const { isDarkMode } = useThemeStore();
